@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Love - Happy Valentine's Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #6B2737;
+            --deep-red: #8B3A4A;
+            --warm-gold: #D4A574;
+            --cream: #F9F5F0;
+            --charcoal: #2C2C2C;
+            --soft-white: #FFFBF7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--burgundy) 0%, var(--deep-red) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--soft-white);
+            z-index: 1;
+            max-width: 900px;
+            padding: 3rem;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--warm-gold);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1.5s ease-out 0.6s both;
+        }
+
+        .hero-message {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            line-height: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+            animation: fadeInUp 1.5s ease-out 0.9s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            color: var(--warm-gold);
+            font-size: 2rem;
+        }
+
+        /* Section Base */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            color: var(--burgundy);
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 2px;
+            background: var(--warm-gold);
+            margin: 2rem auto 0;
+        }
+
+        /* Journey Section */
+        .journey {
+            background: var(--soft-white);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 5rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            transform: translateX(50px);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--warm-gold);
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 2rem;
+            background: white;
+            border-left: 3px solid var(--warm-gold);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 3px solid var(--warm-gold);
+        }
+
+        .timeline-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--burgundy);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+        }
+
+        /* Photo Grid Section */
+        .memories {
+            background: linear-gradient(180deg, var(--cream) 0%, #F5EFE7 100%);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .photo-placeholder {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #E8DDD3 0%, #D9CFC3 100%);
+            border: 3px solid var(--warm-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--burgundy);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder::before {
+            content: '📷';
+            font-size: 3rem;
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .photo-placeholder:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(107, 39, 55, 0.2);
+        }
+
+        /* Family Section */
+        .family {
+            background: var(--soft-white);
+        }
+
+        .family-intro {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--charcoal);
+        }
+
+        .kids-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .kid-card {
+            background: white;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease;
+            border-top: 4px solid var(--warm-gold);
+        }
+
+        .kid-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .kid-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--burgundy);
+            margin-bottom: 0.5rem;
+        }
+
+        .kid-card .age {
+            font-size: 1.1rem;
+            color: var(--warm-gold);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .kid-card .photo-placeholder {
+            margin-bottom: 1.5rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+        }
+
+        .kid-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+        }
+
+        /* Final Message Section */
+        .final-message {
+            background: linear-gradient(135deg, var(--deep-red) 0%, var(--burgundy) 100%);
+            color: var(--soft-white);
+            text-align: center;
+        }
+
+        .final-message .message-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .final-message h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 3rem;
+            color: var(--soft-white);
+        }
+
+        .final-message h2::after {
+            background: var(--warm-gold);
+        }
+
+        .final-message p {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            line-height: 2.2;
+            margin-bottom: 2rem;
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-top: 4rem;
+            color: var(--warm-gold);
+            font-style: italic;
+        }
+
+        /* Decorative Hearts */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--warm-gold);
+            opacity: 0;
+            font-size: 20px;
+            animation: floatHeart 15s ease-in infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                border-left: none;
+                border-right: none;
+                border-top: 3px solid var(--warm-gold);
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Animation -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="subtitle">Happy Valentine's Day</div>
+            <h1>To My Beautiful Wife</h1>
+            <p class="hero-message">
+                Twelve years ago, I met someone who would change my life forever. Through deployments, late nights, and the beautiful chaos of raising three incredible children, you've been my anchor, my strength, and my greatest blessing. This is for you—for everything you are, and everything you've given us.
+            </p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Our Journey Section -->
+    <section class="journey">
+        <h2 class="section-title">Our Journey Together</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">2013</div>
+                <div class="timeline-content">
+                    <h3>When We Met</h3>
+                    <p>I was active duty, uncertain about the future, but certain about you from the moment we met. You saw past the uniform and found the person underneath. You made me believe in forever.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2014</div>
+                <div class="timeline-content">
+                    <h3>Building Our Life Together</h3>
+                    <p>You stood by me through deployments, distance, and all the challenges military life brings. While I was away, you were home being strong for both of us. You never wavered.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2014-Now</div>
+                <div class="timeline-content">
+                    <h3>Creating Our Family</h3>
+                    <p>From Adrian to Alaia to Cameron, you've given me the greatest gift of all—a family. Watching you as a mother, seeing the love and patience you pour into our children every single day, I fall in love with you all over again.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">Today</div>
+                <div class="timeline-content">
+                    <h3>And Forever</h3>
+                    <p>Now in the reserves, with a career I love and a family that makes every day meaningful, I look back at our journey and feel overwhelmed with gratitude. You stuck with me through the struggle, believed in me when things were hard, and built this beautiful life alongside me.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Family Section -->
+    <section class="family">
+        <h2 class="section-title">The Greatest Blessings</h2>
+        <div class="family-intro">
+            <p>Together, we've created something extraordinary. Three amazing souls who carry pieces of both of us. They are the living proof of our love, and watching you nurture and guide them is the greatest privilege of my life.</p>
+        </div>
+        <div class="kids-grid">
+            <div class="kid-card">
+                <img src="IMG_6643.jpeg" alt="Adrian" style="width: 100%; height: 280px; object-fit: cover; object-position: center 20%; border-radius: 50%; margin-bottom: 1.5rem; border: 4px solid var(--warm-gold);">
+                <h3>Adrian</h3>
+                <div class="age">11 Years Old</div>
+                <p>Our firstborn, who made us parents and taught us what unconditional love truly means. Smart, curious, and growing up so fast.</p>
+            </div>
+
+            <div class="kid-card">
+                <img src="IMG_3185.jpeg" alt="Alaia" style="width: 100%; height: 280px; object-fit: cover; border-radius: 50%; margin-bottom: 1.5rem; border: 4px solid var(--warm-gold);">
+                <h3>Alaia</h3>
+                <div class="age">6 Years Old</div>
+                <p>Our sweet spirit who fills our home with laughter and joy. Full of creativity, kindness, and endless energy.</p>
+            </div>
+
+            <div class="kid-card">
+                <img src="IMG_6906.jpeg" alt="Cameron" style="width: 100%; height: 280px; object-fit: cover; border-radius: 50%; margin-bottom: 1.5rem; border: 4px solid var(--warm-gold);">
+                <h3>Cameron</h3>
+                <div class="age">1 Year Old</div>
+                <p>Our newest blessing who completes our family. Every smile, every milestone reminds us of the miracle of life and love.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section class="memories">
+        <h2 class="section-title">Our Memories</h2>
+        <div class="photo-grid">
+            <img src="IMG_8619.jpeg" alt="Our Beautiful Family" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 3px solid var(--warm-gold); transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 20px 60px rgba(107, 39, 55, 0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <img src="IMG_4637.jpeg" alt="Us Together" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 3px solid var(--warm-gold); transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 20px 60px rgba(107, 39, 55, 0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <img src="IMG_3970.jpeg" alt="Mommy Time" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 3px solid var(--warm-gold); transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 20px 60px rgba(107, 39, 55, 0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <img src="IMG_2718.jpeg" alt="Adrian and Alaia" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 3px solid var(--warm-gold); transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 20px 60px rgba(107, 39, 55, 0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <img src="IMG_1552.JPG" alt="My Beautiful Wife" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 3px solid var(--warm-gold); transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 20px 60px rgba(107, 39, 55, 0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <img src="IMG_4668.JPG" alt="You" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 3px solid var(--warm-gold); transition: transform 0.4s ease, box-shadow 0.4s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 20px 60px rgba(107, 39, 55, 0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+        </div>
+    </section>
+
+    <!-- Final Message Section -->
+    <section class="final-message">
+        <div class="message-content">
+            <h2>Thank You</h2>
+            <p>
+                Thank you for choosing me. Thank you for staying when things were hard. Thank you for being the most incredible mother to our children. Thank you for making our house a home filled with love, laughter, and warmth.
+            </p>
+            <p>
+                You are my best friend, my partner, my everything. These twelve years have been the greatest adventure of my life, and I can't wait for all the years to come.
+            </p>
+            <p>
+                I love you more than words can express, more than this website can show, more than anything in this world.
+            </p>
+            <div class="signature">Forever Yours ♥</div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section:not(.hero)').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Observe timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '♥';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 15000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 3000);
+        
+        // Create initial hearts
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 600);
+        }
+
+        // Smooth scroll
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.journey').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
